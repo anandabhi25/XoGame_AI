@@ -14,7 +14,7 @@ Verified locally: **8 API tests + 7 browser tests**, production build, ESLint, R
 - `backend/` — FastAPI, Pydantic, versioned SQLite migration, idempotent development seed, local video processing.
 - `landing/` — independent HTML, CSS and ES6 JavaScript, custom SVG/DOM previews; no framework.
 - `tests/` — API integration tests and Playwright browser journeys.
-- `docs/` — API guide, decisions and task-by-task implementation status.
+- `docs/` — original build specification, API guide, decisions and task-by-task implementation status.
 
 ## Requirements
 
@@ -83,7 +83,7 @@ npx playwright install chromium
 CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" npx playwright test
 ```
 
-On this managed environment `/usr/bin/chromium` is available and is the default test executable. Browser tests start port **8010** with a disposable SQLite database and media directory; they never use your development records. Tests cover persisted profile/video/application/review journeys, free fees, stale transitions, duplicate prevention, invalid media, search and network recovery, verification gating, dialog Escape/focus restoration, mobile navigation, and overflow at 320/375/768/1024/1440px. GitHub Actions runs these checks on pushes and pull requests. It verifies code; it does not deploy a staging environment.
+The tests use `/usr/bin/chromium` unless `CHROMIUM_PATH` is set. Browser tests start port **8010** with a disposable SQLite database and media directory; they never use your development records. Tests cover persisted profile/video/application/review journeys, free fees, stale transitions, duplicate prevention, invalid media, search and network recovery, verification gating, dialog Escape/focus restoration, mobile navigation, and overflow at 320/375/768/1024/1440px. GitHub Actions runs these checks on pushes and pull requests. It verifies code; it does not deploy a staging environment.
 
 ## Data, backup and reset
 
@@ -101,4 +101,4 @@ Choose a new destination each time. Restoration checks SQLite integrity and rewr
 
 Successful video replacement revokes older ready videos, including playback from earlier applications. Explicit deletion also revokes playback. Restart-interrupted processing is marked failed with retry guidance. Background processing runs in the API process; a durable external worker, signed private object storage, quotas, rate limiting, finalized legal policies and real-user privacy remain release decisions, not implemented production guarantees.
 
-See [API contracts](docs/API.md), [task status](docs/IMPLEMENTATION_STATUS.md), and [open decisions](docs/OPEN_DECISIONS.md). The original BUILD_SPEC is preserved, with completed applicable items checked and user overrides documented at the top.
+See [API contracts](docs/API.md), [task status](docs/IMPLEMENTATION_STATUS.md), and [open decisions](docs/OPEN_DECISIONS.md). The original [BUILD_SPEC](docs/BUILD_SPEC.md) is preserved, with completed applicable items checked and user overrides documented at the top.
